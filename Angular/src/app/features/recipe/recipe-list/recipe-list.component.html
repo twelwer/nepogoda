@@ -1,0 +1,32 @@
+<div class="list-header">
+  <h1>Recepies</h1>
+
+  <nav class="difficulty-nav">
+    <a
+      *ngFor="let diff of difficulties"
+      [routerLink]="['/', currentCategory, diff]"
+      routerLinkActive="active-difficulty"
+    >
+      {{ diff }}
+    </a>
+  </nav>
+</div>
+
+<div class="recipe-scroll-container">
+  <div *ngIf="recipes$ | async as recipes" class="recipe-list">
+    <ng-container *ngIf="recipes.length > 0; else noRecipes">
+      <app-recipe-card
+        *ngFor="let recipe of recipes"
+        [recipe]="recipe"
+      ></app-recipe-card>
+    </ng-container>
+
+    <ng-template #noRecipes>
+      <p class="no-recipes-message">
+        По вашему запросу рецептов не найдено.
+      </p>
+    </ng-template>
+  </div>
+</div>
+
+<h3>More recipies</h3>

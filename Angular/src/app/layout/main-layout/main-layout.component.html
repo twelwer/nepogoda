@@ -1,0 +1,15 @@
+<div class="app-container">
+  <nav class="category-nav">
+    <a
+      *ngFor="let cat of categories"
+      [routerLink]="['/', cat, (currentDifficulty$ | async)]"
+      routerLinkActive="active-category"
+    >
+      {{ cat }}
+    </a>
+  </nav>
+
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

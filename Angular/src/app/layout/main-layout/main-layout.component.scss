@@ -1,0 +1,41 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f7fa; 
+}
+
+.category-nav {
+  display: flex;
+  flex-direction: column;
+  width: 200px; 
+  padding: 40px 20px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+
+  a {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #8a8a8a;
+    font-weight: 500;
+    text-transform: capitalize;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+  }
+
+  .active-category {
+    background-color: #6c63ff; 
+    color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+.content-area {
+  flex-grow: 1;
+  padding: 40px;
+  overflow-y: auto; 
+}

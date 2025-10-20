@@ -1,0 +1,7 @@
+<div class="recipe-card" [routerLink]="['/recipe', recipe.id]">
+  <img [src]="recipe.image" [alt]="recipe.name" class="card-image" />
+  <div class="card-content">
+    <h4 class="card-title">{{ recipe.name }}</h4>
+    <p class="card-info">{{ recipe.cookTimeMinutes }} min cooktime</p>
+  </div>
+</div>

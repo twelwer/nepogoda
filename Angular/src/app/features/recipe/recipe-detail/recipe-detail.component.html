@@ -1,0 +1,28 @@
+<div class="detail-container">
+  <a routerLink="/" class="go-back-link"> &larr; Go back </a>
+
+  <div *ngIf="recipe$ | async as recipe" class="recipe-content">
+    <div class="recipe-info">
+      <h2>{{ recipe.name }}</h2>
+
+      <h3>Instructions</h3>
+      <ol class="instructions-list">
+        <li *ngFor="let step of recipe.instructions">{{ step }}</li>
+      </ol>
+
+      <h3>Information</h3>
+      <div class="info-grid">
+        <span><strong>Calories:</strong> {{ recipe.caloriesPerServing }}</span>
+        <span><strong>Rating:</strong> {{ recipe.rating }} / 5</span>
+        <span><strong>Prep time:</strong> {{ recipe.prepTimeMinutes }} min</span>
+        <span>
+          <strong>Cook time:</strong> {{ recipe.cookTimeMinutes }} min
+        </span>
+      </div>
+    </div>
+
+    <div class="recipe-image-wrapper">
+      <img [src]="recipe.image" [alt]="recipe.name" class="recipe-image" />
+    </div>
+  </div>
+</div>
